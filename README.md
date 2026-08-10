@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TruthLens 🔍
 
-## Getting Started
+> An AI-powered fact-checking web app. Submit any news claim or URL and get a verdict backed by live web sources.
 
-First, run the development server:
+---
+
+## Tech Stack
+
+| Layer | Tech |
+|---|---|
+| Frontend | Next.js 16 (App Router) + React + Tailwind CSS |
+| Backend *(Phase 2+)* | Node.js + Express |
+| Database *(Phase 2+)* | MySQL |
+| AI *(Phase 2+)* | Gemini 2.5 Flash with search grounding |
+
+---
+
+## Getting Started (Local Setup)
+
+### Prerequisites
+- [Node.js](https://nodejs.org) v18 or above
+- [Git](https://git-scm.com)
+
+### Steps
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/truthlens.git
+
+# 2. Move into the project folder
+cd truthlens
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open **http://localhost:3000** in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+truthlens/
+├── app/                  # Next.js App Router pages
+│   ├── page.tsx          # Verify (home) page
+│   ├── news/page.tsx     # News & Blogs page
+│   ├── profile/page.tsx  # User profile page
+│   ├── login/page.tsx    # Login page
+│   └── signup/page.tsx   # Signup page
+├── components/           # Reusable React components
+│   ├── Navbar.tsx
+│   ├── FactCheckInput.tsx
+│   ├── ResultsBlock.tsx
+│   ├── CredibilityChart.tsx
+│   ├── ChatPanel.tsx
+│   ├── SourceCard.tsx
+│   ├── VerdictBadge.tsx
+│   └── ThemeProvider.tsx
+├── lib/
+│   └── mockData.ts       # All mock data (Phase 1)
+└── public/
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features (Phase 1 — UI / Mock Data)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- ✅ Fact-check via text claim or news URL
+- ✅ AI verdict: True / False / Misleading / Unverifiable
+- ✅ Confidence score + credibility donut chart
+- ✅ Source breakdown with links
+- ✅ Follow-up chat panel scoped to each fact-check
+- ✅ News & Blogs browser with searchable tag filters
+- ✅ User profile with fact-check history
+- ✅ Dark / Light mode toggle (cookie-persisted)
+- ✅ Black & Red editorial theme
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Phase 2 — Express backend + MySQL schema
+- [ ] Phase 3 — Gemini API integration with search grounding
+- [ ] Phase 4 — Wire frontend to real API
+- [ ] Phase 5 — Auth (JWT) + user sessions
+- [ ] Phase 6 — Chat API endpoint per fact-check
+
+---
+
+## Notes
+
+- All data in Phase 1 is **mock data** — no real API calls are made yet.
+- The `npm install` step recreates the `node_modules` folder (not stored in Git).
+
+---
+
+*Built as a solo college project.*
